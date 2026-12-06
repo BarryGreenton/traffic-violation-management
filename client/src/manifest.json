@@ -1,0 +1,29 @@
+{
+  "name": "交通违章管理系统",
+  "appid": "__UNI__48F03A1",
+  "description": "数据库课程设计本地演示",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "uniStatistics": { "enable": false },
+  "app-plus": {
+    "modules": { "Geolocation": {}, "Maps": {} },
+    "distribute": {
+      "android": {
+        "minSdkVersion": 23,
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+          "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>"
+        ]
+      }
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false },
+    "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+    "permission": { "scope.userLocation": { "desc": "用于按地图选取违章地点" } }
+  },
+  "h5": { "router": { "mode": "hash" } }
+}

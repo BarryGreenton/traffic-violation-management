@@ -1,0 +1,25 @@
+graph Chen {
+  graph [rankdir=LR, overlap=false, splines=polyline, bgcolor="#ffffff", pad=0.26, nodesep=0.35, ranksep=0.64,
+         fontname="Microsoft YaHei", labelloc=t, label="法规、设备、运营与对接 · Chen 概念模型"];
+  node [fontname="Microsoft YaHei", fontsize=13, color="#2e5963", style=filled, fillcolor="#e7f1ef", margin="0.16,0.09", shape=box];
+  edge [fontname="Microsoft YaHei", fontsize=10, color="#5b737c", fontcolor="#324e58", labeldistance=2.1];
+  law [label="交通法规"]; article [label="法规条款"]; device [label="监控设备"]; calibration [label="设备校准记录"];
+  signal [label="信号灯采样"]; user [label="系统账号"]; announcement [label="公告"]; notice [label="通知"];
+  audit [label="审计日志"]; ingest [label="批次导入项"]; intake [label="违章录入单"]; event [label="外部对接事件"];
+  node [shape=diamond, fillcolor="#fbf0dc", color="#98713c", fontsize=11];
+  contains [label="包含"]; inspected [label="校准"]; publishes [label="发布"]; receives [label="接收"];
+  logs [label="产生审计"]; imports [label="导入"]; converts [label="通过预审"]; fanout [label="推送"];
+  node [shape=ellipse, fillcolor="#f1f5f7", color="#84979e", fontsize=10];
+  docNo [label=<<U>法规编号</U>>]; articleNo [label="条款号 · 生效状态"]; deviceNo [label=<<U>设备编号</U>>];
+  sample [label="道路 · 采样时间 · 信号状态"]; window [label="影响范围 · 公示期限"]; counter [label="尝试次数 · 处理状态"];
+  token [label=<<U>幂等事件键</U>>];
+  law -- contains [taillabel="(0,N)"]; contains -- article [headlabel="(1,1)"];
+  device -- inspected [taillabel="(0,N)"]; inspected -- calibration [headlabel="(1,1)"];
+  user -- publishes [taillabel="(0,N)"]; publishes -- announcement [headlabel="(1,1)"];
+  user -- receives [taillabel="(0,N)"]; receives -- notice [headlabel="(1,1)"];
+  user -- logs [taillabel="(0,N)"]; logs -- audit [headlabel="(0,1)"];
+  user -- imports [taillabel="(0,N)"]; imports -- ingest [headlabel="(1,1)"];
+  ingest -- converts [taillabel="(0,1)"]; converts -- intake [headlabel="(0,1)"];
+  announcement -- fanout [taillabel="(0,N)"]; fanout -- notice [headlabel="(0,1)"];
+  law -- docNo; article -- articleNo; device -- deviceNo; signal -- sample; announcement -- window; event -- counter; event -- token;
+}

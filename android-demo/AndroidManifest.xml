@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.course.trafficdemo">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="交通违章演示" android:theme="@android:style/Theme.Material.Light.NoActionBar"
+                 android:usesCleartextTraffic="true" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <provider android:name=".CameraPreviewProvider" android:authorities="org.course.trafficdemo.camera"
+                  android:exported="false" />
+    </application>
+</manifest>

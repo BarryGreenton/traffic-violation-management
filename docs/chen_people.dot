@@ -1,0 +1,26 @@
+graph Chen {
+  graph [rankdir=LR, overlap=false, splines=polyline, bgcolor="#ffffff", pad=0.26, nodesep=0.34, ranksep=0.63,
+         fontname="Microsoft YaHei", labelloc=t, label="账号、车主、车辆与学习 · Chen 概念模型"];
+  node [fontname="Microsoft YaHei", fontsize=13, color="#2e5963", style=filled, fillcolor="#e7f1ef", shape=box];
+  edge [fontname="Microsoft YaHei", fontsize=10, color="#5b737c", fontcolor="#324e58", labeldistance=2.1];
+  user [label="系统账号"]; owner [label="车主"]; officer [label="交警"]; dept [label="交警部门"];
+  vehicle [label="车辆"]; course [label="课程"]; study [label="学习记录"]; session [label="会话"];
+  node [shape=diamond, fillcolor="#fbf0dc", color="#98713c", fontsize=11];
+  isOwner [label="车主档案"]; isOfficer [label="交警档案"]; member [label="隶属"];
+  binding [label="绑定"]; learning [label="参加"]; about [label="学习内容"]; login [label="签发会话"];
+  parent [label="上级部门"];
+  node [shape=ellipse, fillcolor="#f1f5f7", color="#84979e", fontsize=10];
+  username [label=<<U>账号名</U>>]; card [label="证件号 · 驾驶证号"]; role [label="角色 · 启用状态"];
+  time [label="绑定时间"]; limit [label="每车主最多 5 辆非营运"];
+  vin [label=<<U>VIN</U>>]; badge [label=<<U>警号</U>>]; grade [label="学习时长 · 考核成绩"];
+  user -- isOwner [taillabel="(0,1)"]; isOwner -- owner [headlabel="(1,1)"];
+  user -- isOfficer [taillabel="(0,1)"]; isOfficer -- officer [headlabel="(1,1)"];
+  officer -- member [taillabel="(1,1)"]; member -- dept [headlabel="(0,N)"];
+  dept -- parent [taillabel="(0,1)", headlabel="下属侧"];
+  parent -- dept [headlabel="(0,N)", taillabel="上级侧", constraint=false];
+  owner -- binding [taillabel="(0,5)"]; binding -- vehicle [headlabel="(0,N)"];
+  owner -- learning [taillabel="(0,N)"]; learning -- study [headlabel="(1,1)"];
+  study -- about [taillabel="(1,1)"]; about -- course [headlabel="(0,N)"];
+  user -- login [taillabel="(0,N)"]; login -- session [headlabel="(1,1)"];
+  user -- username; user -- role; owner -- card; binding -- time; binding -- limit; vehicle -- vin; officer -- badge; study -- grade;
+}

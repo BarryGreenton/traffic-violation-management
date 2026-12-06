@@ -1,0 +1,34 @@
+graph Chen {
+  graph [rankdir=LR, overlap=false, splines=polyline, bgcolor="#ffffff", pad=0.28, nodesep=0.32, ranksep=0.6,
+         fontname="Microsoft YaHei", labelloc=t, label="违章业务与支付 · Chen 概念模型"];
+  node [fontname="Microsoft YaHei", fontsize=13, color="#2e5963", style=filled, fillcolor="#e7f1ef", margin="0.12,0.09", shape=box];
+  edge [fontname="Microsoft YaHei", fontsize=10, color="#5b737c", fontcolor="#324e58", labeldistance=2.1];
+  vehicle [label="车辆"]; intake [label="违章录入单", height=0.83, width=1.13]; officer [label="交警"]; device [label="监控设备"];
+  offense [label="正式违章", height=0.64, width=0.95]; type [label="违章类型"]; evidence [label="证据附件"]; review [label="录入审核记录"];
+  law [label="法规条款"]; decision [label="处罚决定书"]; payment [label="支付单"]; owner [label="车主"];
+  action [label="现场处置"]; citation [label="现场文书"];
+  node [shape=diamond, fillcolor="#fbf0dc", color="#98713c", fontsize=11];
+  records [label="录入"]; captured [label="来源"]; evidenceLink [label="附有"]; reviews [label="接受审核"];
+  subject [label="涉及"]; publish [label="形成"]; classify [label="分类"]; legal [label="依据"]; process [label="处理"];
+  settles [label="结算"]; pays [label="提交"]; local [label="现场措施"]; draft [label="预开文书"];
+  node [shape=ellipse, fillcolor="#f1f5f7", color="#84979e", fontsize=10];
+  plate [label=<<U>车辆 ID</U><BR/>车牌号 · 车牌颜色>]; captureTime [label="发生时间"]; location [label="道路 · 经纬度"];
+  offenseNo [label=<<U>违章编号</U>>]; code [label=<<U>违法代码</U>>]; snapshot [label="处罚依据快照"]; fine [label="罚款 · 记分"];
+  decisionNo [label=<<U>决定书编号</U>>]; receipt [label="财政票据号码"]; status [label="审核状态"]; qrcode [label="文书编号"];
+  officer -- records [taillabel="(0,N)"]; records -- intake [headlabel="(1,1)"];
+  device -- captured [taillabel="(0,N)"]; captured -- intake [headlabel="(0,1)"];
+  intake -- evidenceLink [taillabel="(0,N)", labeldistance=4.4]; evidenceLink -- evidence [headlabel="(0,N)"];
+  intake -- reviews [taillabel="(0,N)", labeldistance=3.3]; reviews -- review [headlabel="(1,1)"];
+  vehicle -- subject [taillabel="(0,N)"]; subject -- intake [headlabel="(0,1)"];
+  intake -- publish [taillabel="(0,1)", labeldistance=2.3]; publish -- offense [headlabel="(1,1)"];
+  offense -- classify [taillabel="(1,1)", labeldistance=3.3]; classify -- type [headlabel="(0,N)"];
+  type -- legal [taillabel="(1,1)"]; legal -- law [headlabel="(0,N)"];
+  offense -- process [taillabel="(0,1)"]; process -- decision [headlabel="(1,1)"];
+  decision -- settles [taillabel="(0,N)"]; settles -- payment [headlabel="(1,1)"];
+  owner -- pays [taillabel="(0,N)"]; pays -- payment [headlabel="(1,1)"];
+  intake -- local [taillabel="(0,N)"]; local -- action [headlabel="(1,1)"];
+  intake -- draft [taillabel="(0,1)"]; draft -- citation [headlabel="(1,1)"];
+  vehicle -- plate; intake -- captureTime; intake -- location; intake -- status;
+  offense -- offenseNo; offense -- snapshot; offense -- fine; type -- code; decision -- decisionNo;
+  payment -- receipt; citation -- qrcode;
+}

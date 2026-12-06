@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-traffic_demo}
+      MYSQL_USER: ${DB_USER:-traffic}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-traffic-local-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-traffic-local-root}
+      TZ: Asia/Shanghai
+    ports:
+      - '127.0.0.1:${DB_PORT:-3306}:3306'
+    volumes:
+      - traffic_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+volumes:
+  traffic_mysql:

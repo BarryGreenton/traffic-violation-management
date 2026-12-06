@@ -1,0 +1,24 @@
+graph Chen {
+  graph [rankdir=LR, overlap=false, splines=polyline, bgcolor="#ffffff", pad=0.26, nodesep=0.33, ranksep=0.61,
+         fontname="Microsoft YaHei", labelloc=t, label="违章申诉、退款与记分 · Chen 概念模型"];
+  node [fontname="Microsoft YaHei", fontsize=13, color="#2e5963", style=filled, fillcolor="#e7f1ef", shape=box];
+  edge [fontname="Microsoft YaHei", fontsize=10, color="#5b737c", fontcolor="#324e58", labeldistance=2.1];
+  owner [label="车主"]; violation [label="正式违章"]; appeal [label="申诉单", height=0.75, width=1.06]; step [label="申诉过程记录", margin="0.16,0.09"];
+  user [label="操作账号"]; file [label="附件"]; payment [label="支付单"]; refund [label="退款"]; points [label="记分流水"];
+  node [shape=diamond, fillcolor="#fbf0dc", color="#98713c", fontsize=11];
+  apply [label="提交"]; relate [label="针对"]; tracks [label="记录"]; handles [label="执行"];
+  supports [label="举证"]; directs [label="触发退款"]; returnFrom [label="原交易"]; applied [label="产生"];
+  belongs [label="归属"];
+  node [shape=ellipse, fillcolor="#f1f5f7", color="#84979e", fontsize=10];
+  no [label=<<U>申诉单号</U>>]; result [label="申诉进度 · 结论"]; notes [label="审核意见"]; delta [label="记分增量"]; amount [label="退款金额"];
+  owner -- apply [taillabel="(0,N)"]; apply -- appeal [headlabel="(1,1)"];
+  appeal -- relate [taillabel="(1,1)"]; relate -- violation [headlabel="(0,N)"];
+  appeal -- tracks [taillabel="(1,N)", labeldistance=3.45]; tracks -- step [headlabel="(1,1)"];
+  step -- handles [taillabel="(1,1)"]; handles -- user [headlabel="(0,N)"];
+  appeal -- supports [taillabel="(1,N)"]; supports -- file [headlabel="(0,N)"];
+  appeal -- directs [taillabel="(0,1)", labeldistance=4.7]; directs -- refund [headlabel="(1,1)"];
+  payment -- returnFrom [taillabel="(0,N)"]; returnFrom -- refund [headlabel="(1,1)"];
+  violation -- applied [taillabel="(0,N)"]; applied -- points [headlabel="(1,1)"];
+  owner -- belongs [taillabel="(0,N)"]; belongs -- points [headlabel="(1,1)"];
+  appeal -- no; appeal -- result; step -- notes; points -- delta; refund -- amount;
+}
